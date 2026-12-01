@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Jogo educativo de divisão de frações com Martim, o texugo.">
+  <title>A Despensa de Martim</title>
+  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="../game-ui.css?v=11">
+</head>
+<body>
+  <main class="game">
+    <section id="intro" class="screen intro active" aria-labelledby="game-title">
+      <img src="../assets/cenarios/fundomartim.png" alt="" class="intro-bg environment-art" aria-hidden="true">
+
+      <article class="intro-card">
+        <div class="intro-copy">
+          <p class="overline">AMIGOS DO SILAS • AVENTURA DE MARTIM</p>
+          <h1 id="game-title">A Despensa<br><span>de Martim</span></h1>
+          <p class="subtitle">Ajude Martim a dividir os alimentos em partes iguais.</p>
+
+          <div class="dialogues"><p><strong>Sua missão:</strong> resolva as contas para guardar os alimentos.</p><p>Vire a fração e toque em uma resposta. Você pode tentar de novo sem pressa.</p></div>
+
+          <div class="steps" aria-label="Como jogar">
+            <span><b>1</b> Vire a fração</span><em>→</em><span><b>2</b> Toque na resposta</span>
+          </div>
+          <button id="start-btn" class="main-btn" type="button">ENTRAR NA GALERIA</button>
+        </div>
+        <div class="intro-character">
+          <span class="name-plaque">MARTIM</span>
+          <img src="../assets/personagens/martim.png" alt="Martim, o texugo" class="martim-img martim-intro">
+        </div>
+      </article>
+    </section>
+
+    <section id="play" class="screen play" aria-labelledby="phase-title">
+      <header class="topbar">
+        <button id="home-btn" class="back-btn" type="button" aria-label="Voltar ao início">←</button>
+        <div class="phase-heading">
+          <p id="phase-count" class="overline">GALERIA 1 DE 5</p>
+          <h2 id="phase-title">O Depósito de Raízes</h2>
+        </div>
+        <div class="hud"><span id="hearts" class="pixel-hearts" aria-label="3 vidas"></span><b id="score" aria-label="Pontos">0</b></div>
+      </header>
+
+      <section id="burrow" class="burrow">
+        <img src="../assets/cenarios/fundomartim.png" alt="" class="burrow-bg environment-art" aria-hidden="true">
+        <div class="ceiling-roots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="mushrooms" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div id="drips" class="drips" aria-hidden="true"><i></i><i></i><i></i></div>
+
+        <div class="martim-help">
+          <img src="../assets/personagens/martim.png" alt="Martim, o texugo" class="martim-img martim-game">
+          <p id="martim-line">Cada pote recebe meia cesta. Quantos potes conseguimos encher?</p>
+        </div>
+
+        <article class="challenge">
+          <p class="overline">PEDIDO DA DESPENSA</p>
+          <h3 id="challenge-title">Separe as raízes</h3>
+          <p id="challenge-question">Há 1 cesta de raízes. Cada pote recebe 1/2 cesta. Quantos potes serão preenchidos?</p>
+          <span>CONTA <b id="operation">1 ÷ 1/2</b></span>
+        </article>
+
+        <div id="portion-machine" class="portion-machine" aria-label="Máquina de porções">
+          <div class="machine-title"><i></i><span>MÁQUINA DE PORÇÕES</span><i></i></div>
+          <div class="equation-rail" aria-live="polite">
+            <div class="math-card">
+              <span>ESTOQUE</span>
+              <b id="dividend">1</b>
+            </div>
+            <em id="operator">÷</em>
+            <div id="divisor-card" class="math-card divisor-card">
+              <span id="divisor-label">PORÇÃO</span>
+              <b id="divisor">1/2</b>
+            </div>
+            <em>=</em>
+            <div id="result-port" class="result-port"><b id="machine-result">?</b></div>
+          </div>
+          <div class="machine-window">
+            <div id="jar-preview" class="jar-preview" aria-live="polite"></div>
+          </div>
+          <div class="machine-feet"><i></i><i></i></div>
+        </div>
+
+      </section>
+
+      <section class="panel" aria-label="Painel de respostas">
+        <div class="panel-title">
+          <div><p class="overline">VAMOS RESOLVER JUNTOS</p><span>1. Vire a fração. 2. Toque na resposta certa.</span></div>
+        </div>
+        <div id="lesson-card" class="lesson-card" aria-label="Dica de Martim">
+          <span>DICA DO MARTIM</span>
+          <b id="lesson-text">Para dividir por uma fração, multiplique pelo inverso.</b>
+        </div>
+        <div class="machine-controls">
+          <div class="control-step flip-step">
+            <span class="step-number">1</span>
+            <button id="flip-btn" class="flip-btn" type="button">
+              <i class="crank" aria-hidden="true">↻</i>
+              <span><small>PRIMEIRO</small><b>VIRAR A FRAÇÃO</b></span>
+            </button>
+          </div>
+          <div class="answers-step">
+            <div class="answers-heading"><span class="step-number">2</span><b>DEPOIS, TOQUE NA RESPOSTA</b></div>
+            <div id="answer-options" class="options" role="group" aria-label="Escolha uma resposta"></div>
+          </div>
+        </div>
+        <div class="action-row">
+          <p id="selection-text" aria-live="polite">Primeiro, toque no botão “Virar a fração”.</p>
+        </div>
+      </section>
+
+      <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <article id="modal-card">
+          <i id="modal-icon" aria-hidden="true">!</i>
+          <p id="modal-label" class="overline">CONTA INCORRETA</p>
+          <h3 id="modal-title">Revise a divisão</h3>
+          <p id="modal-text"></p>
+          <button id="modal-btn" class="main-btn" type="button">TENTAR NOVAMENTE</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="result" class="screen result" aria-labelledby="result-title">
+      <img src="../assets/cenarios/fundomartim.png" alt="" class="result-bg environment-art" aria-hidden="true">
+      <article class="result-card">
+        <img src="../assets/personagens/martim.png" alt="Martim, o texugo" class="martim-img martim-result">
+        <p class="overline">DESPENSA ORGANIZADA</p>
+        <h2 id="result-title">As provisões estão seguras!</h2>
+        <div class="final-pantry" aria-hidden="true">
+          <span>●</span><span>●</span><span>●</span><span>●</span><span>●</span>
+        </div>
+        <blockquote>“Quando cada porção encontra seu lugar, até o maior estoque fica fácil de dividir.”<cite>— Martim</cite></blockquote>
+        <div class="stats">
+          <div><span>Desafios concluídos</span><b id="completed-challenges">0 de 5</b></div>
+          <div><span>Precisão</span><b id="accuracy">100%</b></div>
+          <div><span>Pontos conquistados</span><b id="final-score">0</b></div>
+        </div>
+        <div class="award"><span id="stars">☆☆☆</span><b>Mestre das Porções</b></div>
+        <div class="result-actions">
+          <button id="restart-btn" class="main-btn" type="button">JOGAR NOVAMENTE</button>
+          <button id="continue-btn" type="button">ESCOLHER OUTRA AVENTURA</button>
+        </div>
+      </article>
+    </section>
+  </main>
+  <script src="../common.js?v=6"></script>
+  <script src="../game-ui.js?v=8"></script>
+  <script src="script.js?v=9"></script>
+</body>
+</html>

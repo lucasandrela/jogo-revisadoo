@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FractionQuest — A Aventura das Frações | TCC Matemática</title>
+  <meta name="description"
+    content="Jogo educativo de frações com gamificação completa. Aprenda frações de forma divertida com o Silas, a toupeira matemática!">
+  <link rel="stylesheet" href="style.css?v=18">
+  <link rel="stylesheet" href="../game-ui.css?v=11">
+</head>
+
+<body>
+
+  <!-- Canvas de Partículas -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- ===================== TELA 1: INTRO ===================== -->
+  <div id="screen-intro" class="screen intro active">
+    <img src="../assets/cenarios/fundosilas.png" alt="" class="intro-bg environment-art" aria-hidden="true">
+
+    <article class="intro-card silas-intro-card">
+      <div class="intro-copy silas-intro-copy">
+        <p class="overline">AMIGOS DO SILAS · AVENTURA DE SILAS</p>
+        <h1 id="game-title">A Aventura<br><span>de Silas</span></h1>
+        <p class="subtitle">Some as peças de fração para completar cada túnel.</p>
+        <div class="dialogues silas-intro-dialogues">
+          <p><strong>Sua missão:</strong> escolha peças que formem o valor indicado.</p>
+          <p>Toque ou arraste as peças para o túnel. Peça uma dica quando precisar.</p>
+        </div>
+        <div class="steps" aria-label="Como jogar">
+          <span><b>1</b> Escolha</span><em>→</em><span><b>2</b> Complete</span><em>→</em><span><b>3</b> Cave</span>
+        </div>
+        <button class="main-btn" id="start-btn" type="button" onclick="restartGame()">COMEÇAR A AVENTURA</button>
+      </div>
+      <img src="../assets/personagens/silas-toupeira.png" alt="Silas, a toupeira" class="mascot-intro-img silas-intro-character" id="mascot-intro">
+    </article>
+  </div>
+
+  <!-- ===================== TELA 3: JOGO ===================== -->
+  <div id="screen-game" class="screen">
+    <img src="../assets/cenarios/fundosilas.png" alt="" class="environment-art" aria-hidden="true">
+
+    <!-- HUD Superior -->
+    <header class="game-hud topbar">
+      <button class="btn-back-sm back-btn" onclick="goToIntro()">← Início</button>
+      <div class="hud-center phase-heading">
+        <div class="phase-label" id="hud-phase-label">FASE 1</div>
+        <div class="phase-target-badge-wrap">
+          <span class="phase-title-txt" id="hud-phase-title">Some as peças até alcançar o objetivo!</span>
+          <div class="phase-target-badge" id="hud-phase-target-badge">
+            <span class="badge-label">OBJETIVO:</span>
+            <span class="badge-val" id="hud-target-fraction">3/4</span>
+          </div>
+        </div>
+      </div>
+      <div class="hud-right">
+        <div class="lives-row pixel-hearts" id="lives-row" aria-label="3 vidas"></div>
+        <div class="score-hud"><img class="sticker-icon hud-sticker" src="../assets/ui/stickers/star.svg" alt=""> <span id="hud-score">0</span></div>
+      </div>
+    </header>
+
+    <!-- Combo -->
+    <div class="timer-combo-bar combo-only">
+      <div class="combo-badge" id="combo-badge">
+        <img class="sticker-icon hud-sticker" src="../assets/ui/stickers/fire.svg" alt=""> COMBO x<span id="combo-count">1</span>
+      </div>
+    </div>
+
+    <!-- Área Principal do Jogo -->
+    <div class="game-scene">
+      <!-- Mascote -->
+      <div class="mascot-game-wrap">
+        <img src="../assets/personagens/silas-toupeira.png" alt="Silas, a toupeira" class="mascot-game" id="mascot-game">
+        <div class="mascot-dialog" id="mascot-dialog">
+          Escolha peças, coloque-as no túnel e some até chegar ao objetivo!
+        </div>
+        <!-- Barra de Progresso/Dica do Túnel -->
+        <div class="progress-section">
+          <div class="progress-header-row">
+            <div class="progress-label-top">
+              SUA SOMA • OBSERVE O ALVO
+              <span id="prog-fraction" style="display:none">0</span>
+              <span class="prog-target" id="prog-target" style="display:none">3/4</span>
+            </div>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill" style="width:0%">
+              <div class="progress-shine"></div>
+            </div>
+            <div class="progress-marker" id="progress-marker"></div>
+            <div class="progress-pct" id="progress-pct">0%</div>
+            <div class="progress-lock" aria-hidden="true"><img class="sticker-icon" src="../assets/ui/stickers/lock.svg" alt=""> Toque no botão Dica ✦</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Área do Túnel -->
+      <div class="tunnel-wrap">
+        <div class="tunnel-label">2. COLOQUE A PEÇA NO TÚNEL</div>
+        <div class="tunnel-slots" id="tunnel-slots"></div>
+        <div class="tunnel-glow"></div>
+      </div>
+
+      <!-- Inventário -->
+      <div class="inventory-wrap">
+        <div class="inventory-label">1. ESCOLHA OU ARRASTE UMA PEÇA</div>
+        <div class="inventory-slots" id="inventory-slots"></div>
+      </div>
+
+      <!-- Barra de Ação -->
+      <div class="action-bar">
+        <div class="hint-box" id="hint-box">
+          3. Quando a soma chegar ao objetivo, toque em CAVAR!
+        </div>
+        <div class="action-btns">
+          <button class="btn-clear" onclick="resetTunnel()" title="Limpar túnel" aria-label="Limpar túnel"><img class="sticker-icon" src="../assets/ui/stickers/trash.svg" alt=""></button>
+          <button class="btn-dig" id="btn-dig" onclick="checkAnswer()"><img class="sticker-icon" src="../assets/ui/stickers/pickaxe.svg" alt=""> CAVAR!</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== OVERLAYS ===== -->
+
+    <!-- Overlay: Acerto -->
+    <div class="overlay" id="overlay-correct">
+      <div class="overlay-card success-card">
+        <div class="overlay-sticker" id="ov-emoji" aria-hidden="true">✓</div>
+        <div class="overlay-label" id="ov-label">TÚNEL COMPLETO</div>
+        <div class="overlay-title" id="ov-title">Enigma resolvido!</div>
+        <div class="overlay-msg" id="ov-msg"></div>
+        <button class="btn-next" id="btn-next" onclick="nextPhase()">PRÓXIMA FASE →</button>
+      </div>
+    </div>
+
+    <!-- Overlay: Erro / Game Over -->
+    <div class="overlay" id="overlay-fail">
+      <div class="overlay-card fail-card">
+        <div class="overlay-sticker"><img class="sticker-icon" src="../assets/ui/stickers/sad.svg" alt=""></div>
+        <div class="overlay-label" id="fail-label">TÚNEL INCOMPLETO</div>
+        <div class="overlay-title" id="fail-title">Quase lá!</div>
+        <div class="overlay-msg" id="fail-msg" role="status">Você perdeu todas as vidas!</div>
+        <button class="btn-retry" id="btn-fail-action" type="button" onclick="handleFailAction()">TENTAR ESTA FASE DE NOVO</button>
+      </div>
+    </div>
+
+
+  </div>
+
+  <!-- ===================== TELA 4: QUIZ ===================== -->
+  <div id="screen-quiz" class="screen">
+    <img src="../assets/cenarios/fundosilas.png" alt="" class="environment-art" aria-hidden="true">
+    <header class="quiz-header">
+      <button class="btn-back" onclick="skipQuiz()">← Início</button>
+      <div class="quiz-title"><img class="sticker-icon" src="../assets/ui/stickers/brain.svg" alt=""> MINI QUIZ DE FRAÇÕES</div>
+      <div class="quiz-progress-txt" id="quiz-progress-txt">Pergunta 1 / 3</div>
+      <div class="quiz-hud"><div id="quiz-lives-row" class="pixel-hearts" aria-label="3 vidas"></div><div class="score-hud"><img class="sticker-icon hud-sticker" src="../assets/ui/stickers/star.svg" alt=""> <span id="quiz-score">0</span></div></div>
+    </header>
+
+    <div class="quiz-body">
+      <div class="quiz-mascot-row">
+        <img src="../assets/personagens/silas-toupeira.png" alt="Silas, a toupeira" class="quiz-mascot">
+        <div class="quiz-question-bubble" id="quiz-question">
+          Qual é o resultado de 1/4 + 1/4?
+        </div>
+      </div>
+
+      <div class="quiz-options" id="quiz-options"></div>
+
+      <div class="quiz-feedback" id="quiz-feedback" role="status" style="display:none"></div>
+      <button id="quiz-next" class="btn-confirm" type="button" onclick="nextQuizQuestion()" hidden>PRÓXIMA PERGUNTA →</button>
+
+      <div class="quiz-xp-bar-wrap">
+        <div class="quiz-xp-label">Progresso do Quiz</div>
+        <div class="quiz-xp-track">
+          <div class="quiz-xp-fill" id="quiz-xp-fill" style="width:0%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TELA 5: RESULTADO FINAL ===================== -->
+  <div id="screen-result" class="screen">
+    <img src="../assets/cenarios/fundosilas.png" alt="" class="result-bg environment-art" aria-hidden="true">
+    <div class="result-card">
+      <div class="result-trophy"><img class="sticker-icon" src="../assets/ui/stickers/trophy.svg" alt=""></div>
+      <h2 class="result-title">Aventura Completa!</h2>
+      <div class="result-score-big">
+        <span id="result-score">0</span>
+        <span class="result-score-label">pontos</span>
+      </div>
+
+      <div class="result-stats">
+        <div class="rst-item">
+          <div class="rst-icon"><img class="sticker-icon" src="../assets/ui/stickers/target.svg" alt=""></div>
+          <div class="rst-val" id="result-accuracy">100%</div>
+          <div class="rst-label">Precisão</div>
+        </div>
+        <div class="rst-item">
+          <div class="rst-icon"><img class="sticker-icon" src="../assets/ui/stickers/medal-gold.svg" alt=""></div>
+          <div class="rst-val" id="result-level">1</div>
+          <div class="rst-label">Nível</div>
+        </div>
+        <div class="rst-item">
+          <div class="rst-icon"><img class="sticker-icon" src="../assets/ui/stickers/fire.svg" alt=""></div>
+          <div class="rst-val" id="result-max-combo">1x</div>
+          <div class="rst-label">Max Combo</div>
+        </div>
+      </div>
+
+      <div class="award"><span id="stars">☆☆☆</span><b>Estrelas da aventura</b></div>
+
+      <div class="result-grade">
+        <div class="grade-label">Desempenho:</div>
+        <div class="grade-value" id="result-grade-val">Excelente!</div>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn-play-again main-btn" onclick="restartGame()">JOGAR NOVAMENTE</button>
+        <a class="choose-game-btn" href="../index.html">ESCOLHER OUTRA AVENTURA</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de pontos flutuantes -->
+  <div id="floating-points" class="floating-pts"></div>
+
+  <script src="../common.js?v=6"></script>
+  <script src="../game-ui.js?v=8"></script>
+  <script src="script.js?v=16"></script>
+</body>
+
+</html>

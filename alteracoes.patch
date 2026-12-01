@@ -1,0 +1,87 @@
+diff -ruN '--exclude=REVISAO.md' '--exclude=.git' "repo/jogo clarice/style.css" "out/jogo clarice/style.css"
+--- "repo/jogo clarice/style.css"	2026-10-02 13:32:17.340130180 +0000
++++ "out/jogo clarice/style.css"	2026-10-09 13:42:49.858217762 +0000
+@@ -47,7 +47,7 @@
+ @keyframes imageSand{0%{bottom:-30%;opacity:0}45%,78%{bottom:-2%;opacity:.92}100%{bottom:-30%;opacity:0}}
+ @keyframes imageGuardian{0%{opacity:0;transform:translate(-50%,-50%) scale(.45)}40%,76%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.12)}}
+ 
+-.panel{z-index:15;flex:0 0 205px;padding:12px 20px 16px;border-top:4px solid #c29243;background:var(--cream)}.panel-title{display:flex;justify-content:space-between;align-items:center}.panel-title span{color:var(--soft);font-size:10px;font-weight:700}.combo{padding:6px 10px;border:2px solid #dfc488;border-radius:5px;color:var(--soft);font-size:9px;font-weight:900}.combo b{color:var(--sand2);font-size:15px}.options{display:grid;grid-template-columns:repeat(3,minmax(120px,1fr));gap:14px;min-height:90px;padding:10px 2px}.stone{position:relative;min-height:72px;border:5px solid #5e4d3d;border-radius:5px;color:#2b2633;background:linear-gradient(145deg,#d7c9a6,#a99674);box-shadow:0 5px 0 #3d3229,inset 0 3px #eee4c8;font-size:22px;font-weight:900;cursor:pointer;transition:.14s;text-shadow:1px 1px #f3e8c9}.stone:before,.stone:after{content:"";position:absolute;background:#74624d55}.stone:before{left:8%;top:14%;width:22px;height:3px;transform:rotate(-16deg)}.stone:after{right:9%;bottom:16%;width:30px;height:3px;transform:rotate(11deg)}.stone:hover{transform:translateY(-3px);filter:brightness(1.08)}.stone.selected{transform:translateY(-5px);border-color:#e3a92f;outline:4px solid var(--gold);box-shadow:0 7px 0 #7b4b1c,0 0 18px #ffc53f88}.stone:disabled{cursor:default}.stone.correct{border-color:#3b7f50;background:linear-gradient(#a5d39c,#69aa72)}.stone.wrong{border-color:#9f3630;background:linear-gradient(#e69b84,#c75c52)}.action-row{display:grid;grid-template-columns:1fr 220px;gap:14px;align-items:center}.action-row p{margin:0;color:var(--soft);font-size:11px;font-weight:800}
++.panel{z-index:15;flex:0 0 205px;padding:12px 20px 16px;border-top:4px solid #c29243;background:var(--cream)}.panel-title{display:flex;justify-content:space-between;align-items:center}.panel-title span{color:var(--soft);font-size:10px;font-weight:700}.combo{padding:6px 10px;border:2px solid #dfc488;border-radius:5px;color:var(--soft);font-size:9px;font-weight:900}.combo b{color:var(--sand2);font-size:15px}.options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;min-height:90px;padding:10px 2px}.stone{position:relative;min-height:72px;border:5px solid #5e4d3d;border-radius:5px;color:#2b2633;background:linear-gradient(145deg,#d7c9a6,#a99674);box-shadow:0 5px 0 #3d3229,inset 0 3px #eee4c8;font-size:22px;font-weight:900;cursor:pointer;transition:.14s;text-shadow:1px 1px #f3e8c9}.stone:before,.stone:after{content:"";position:absolute;background:#74624d55}.stone:before{left:8%;top:14%;width:22px;height:3px;transform:rotate(-16deg)}.stone:after{right:9%;bottom:16%;width:30px;height:3px;transform:rotate(11deg)}.stone:hover{transform:translateY(-3px);filter:brightness(1.08)}.stone.selected{transform:translateY(-5px);border-color:#e3a92f;outline:4px solid var(--gold);box-shadow:0 7px 0 #7b4b1c,0 0 18px #ffc53f88}.stone:disabled{cursor:default}.stone.correct{border-color:#3b7f50;background:linear-gradient(#a5d39c,#69aa72)}.stone.wrong{border-color:#9f3630;background:linear-gradient(#e69b84,#c75c52)}.action-row{display:grid;grid-template-columns:1fr 220px;gap:14px;align-items:center}.action-row p{margin:0;color:var(--soft);font-size:11px;font-weight:800}
+ 
+ .modal{position:fixed;z-index:100;inset:0;display:grid;place-items:center;padding:20px;background:#0e0b17c7;backdrop-filter:blur(2px)}.modal article{width:min(440px,94vw);padding:25px;border:4px solid #fff3c9;border-radius:8px;text-align:center;background:#fff8e8;box-shadow:var(--shadow)}.modal article.success{background:#effbe9}.modal article.error{background:#fff0e7}.modal article>i{display:grid;place-items:center;width:57px;height:57px;margin:0 auto 10px;border-radius:6px;color:#fff;background:var(--danger);font-size:30px;font-style:normal;font-weight:900}.modal article.success>i{background:var(--ok)}.modal h3{margin:4px 0 8px;font-size:26px}.modal article>p:not(.overline){color:var(--soft);font-size:13px;font-weight:700;line-height:1.45}
+ 
+@@ -64,3 +64,8 @@
+ /* O ambiente vem das imagens <img> do HTML. */
+ .intro-bg,.result-bg,.chamber .chamber-bg{background:none}
+ .intro-bg::after,.result-bg::after{display:none}
++
++/* Revisão: armadilhas animadas não podem ampliar a página; fontes menores em telas estreitas */
++.chamber{overflow:hidden}
++html,body{max-width:100%;overflow-x:hidden}
++@media(max-width:400px){.stone{font-size:19px;min-height:64px}}
+diff -ruN '--exclude=REVISAO.md' '--exclude=.git' "repo/jogo silas/script.js" "out/jogo silas/script.js"
+--- "repo/jogo silas/script.js"	2026-10-02 13:32:17.344208968 +0000
++++ "out/jogo silas/script.js"	2026-10-09 13:42:49.860412292 +0000
+@@ -254,6 +254,7 @@
+ 
+ function playSound(type) {
+   if (window.__kidsSoundOn === false) return;
++  if (!audioCtx && navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
+   try {
+     audioCtx ||= new (window.AudioContext || window.webkitAudioContext)();
+     if (audioCtx.state === 'suspended') audioCtx.resume();
+@@ -358,25 +359,28 @@
+   }
+ }
+ 
++let particleFrame = null;
+ function spawnExplosion(x, y, colors = ['#FFD700', '#FF9500', '#00FFC8', '#FFF']) {
+   for (let i = 0; i < 40; i++) {
+     const color = colors[Math.floor(Math.random() * colors.length)];
+     particles.push(new Particle(x, y, color));
+   }
++  // religa o loop de animação só quando há partículas
++  if (!particleFrame) particleFrame = requestAnimationFrame(animateParticles);
+ }
+ 
+ function animateParticles() {
+   ctx.clearRect(0, 0, canvas.width, canvas.height);
+-  particles.forEach((p, idx) => {
++  // percorre de trás para frente: remover durante o forEach fazia pular partículas
++  for (let i = particles.length - 1; i >= 0; i--) {
++    const p = particles[i];
+     p.update();
+     p.draw();
+-    if (p.alpha <= 0) {
+-      particles.splice(idx, 1);
+-    }
+-  });
+-  requestAnimationFrame(animateParticles);
++    if (p.alpha <= 0) particles.splice(i, 1);
++  }
++  // sem partículas, o loop para (economiza bateria no celular)
++  particleFrame = particles.length ? requestAnimationFrame(animateParticles) : null;
+ }
+-animateParticles();
+ 
+ // ==========================================
+ // CONTROLE DE FLUXO DE TELAS
+diff -ruN '--exclude=REVISAO.md' '--exclude=.git' "repo/jogo tadeu/style.css" "out/jogo tadeu/style.css"
+--- "repo/jogo tadeu/style.css"	2026-10-02 13:32:17.348130180 +0000
++++ "out/jogo tadeu/style.css"	2026-10-09 13:42:49.858023557 +0000
+@@ -3,7 +3,7 @@
+ 
+ .tadeu-img{object-fit:contain;mix-blend-mode:multiply;background:transparent}.tadeu-intro{width:250px;height:250px;align-self:end;animation:tadeu-breathe 2.5s ease-in-out infinite}.tadeu-game{width:120px;height:120px;animation:tadeu-breathe 2.3s ease-in-out infinite}.tadeu-result{width:150px;height:150px;margin:-30px auto 2px;display:block;animation:tadeu-celebrate .6s ease-in-out infinite alternate}@keyframes tadeu-breathe{50%{transform:translateY(-6px) rotate(-1deg)}}@keyframes tadeu-celebrate{to{transform:translateY(-8px) rotate(2deg) scale(1.04)}}
+ 
+-.landscape,.intro-bg,.scene-bg,.result-bg{position:absolute;inset:0;background:url('cenario-caatinga.png') center/cover no-repeat}.intro{justify-content:center;align-items:center;overflow:hidden}.landscape:after,.result-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(#a34c1838,#4a231575)}.dust{position:absolute;left:-30%;width:160%;pointer-events:none;background:linear-gradient(90deg,transparent,#f5cc8160 25%,#f7d99e9b 55%,transparent 78%);filter:blur(16px)}.dust-back{top:10%;height:22%;animation:dust-drift 10s linear infinite}.dust-front{bottom:4%;height:17%;animation:dust-drift 6s linear infinite reverse}@keyframes dust-drift{from{transform:translateX(-10%)}to{transform:translateX(14%)}}
++.landscape,.intro-bg,.scene-bg,.result-bg{overflow:hidden;position:absolute;inset:0;background:url('cenario-caatinga.png') center/cover no-repeat}.intro{justify-content:center;align-items:center;overflow:hidden}.landscape:after,.result-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(#a34c1838,#4a231575)}.dust{position:absolute;left:-30%;width:160%;pointer-events:none;background:linear-gradient(90deg,transparent,#f5cc8160 25%,#f7d99e9b 55%,transparent 78%);filter:blur(16px)}.dust-back{top:10%;height:22%;animation:dust-drift 10s linear infinite}.dust-front{bottom:4%;height:17%;animation:dust-drift 6s linear infinite reverse}@keyframes dust-drift{from{transform:translateX(-10%)}to{transform:translateX(14%)}}
+ .intro-card{z-index:2;width:min(820px,92%);display:grid;grid-template-columns:1fr 250px;align-items:center;padding:30px 34px 25px;border:4px solid #fff9;border-radius:9px;background:#fff8e8ed;box-shadow:var(--shadow);backdrop-filter:blur(4px)}.intro-card h1{margin:5px 0 0;font-size:clamp(40px,5vw,58px);line-height:.92;letter-spacing:-2px}.intro-card h1 span{color:var(--clay)}.subtitle{margin:14px 0;color:var(--soft);font-weight:800}.dialogues{display:grid;gap:7px}.dialogues p{margin:0;padding:10px 13px;border:2px solid #dfc8a0;border-radius:6px;background:#fffefa;font-size:12px;font-weight:700;line-height:1.35}.dialogues .silas{border-color:#b8c99d;background:#f0f5df}.steps{display:flex;align-items:center;gap:12px;margin:17px 0;padding:10px;border-radius:6px;background:#f1dfb9;font-size:11px;font-weight:900}.steps span{display:flex;align-items:center;gap:6px}.steps b{display:grid;place-items:center;width:24px;height:24px;border-radius:4px;color:#fff;background:var(--ink)}.steps em{color:#9b7d5c;font-style:normal}.intro-card .main-btn{min-width:230px}
+ 
+ .play{flex-direction:column;overflow:auto;background:var(--cream)}.topbar{flex:0 0 66px;display:grid;grid-template-columns:150px 1fr 220px;align-items:center;padding:7px 22px;border-bottom:3px solid #e4d2ad;background:#fffdf5}.back-btn{width:44px;height:42px;border:2px solid #dfcfb4;border-radius:6px;color:var(--ink);background:#f7ead4;font-size:23px;font-weight:900;cursor:pointer}.phase-heading{text-align:center}.topbar h2{margin:2px 0 0;font-size:21px}.hud{display:flex;justify-content:flex-end;align-items:center;gap:16px}.hud span{color:#d8503f;font-size:18px;letter-spacing:2px}.hud b{min-width:64px;padding:7px 10px;border:2px solid #e2d2b7;border-radius:6px;text-align:center}.storm-meter{flex:0 0 42px;display:grid;grid-template-columns:105px 42px 1fr;gap:10px;align-items:center;padding:7px 22px;color:#fff;background:var(--ink);font-size:10px;font-weight:900}.storm-meter>div{height:12px;overflow:hidden;border:2px solid #28160f;border-radius:4px;background:#281811}.storm-meter i{display:block;width:18%;height:100%;background:linear-gradient(90deg,#e6c46f,#eb8b3d 58%,#d9563f);transition:width .4s}
+@@ -23,3 +23,6 @@
+ 
+ /* O ambiente vem das imagens <img> do HTML. */
+ .landscape,.intro-bg,.scene-bg,.result-bg{background:none}
++
++/* Revisão: evita que elementos decorativos (poeira animada) criem rolagem/zoom horizontal no celular */
++html,body{max-width:100%;overflow-x:hidden}
